@@ -5,7 +5,7 @@
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Status](https://img.shields.io/badge/Status-In%20Progress-orange?style=for-the-badge)
+![Pages](https://img.shields.io/badge/Pages-8-2ea44f?style=for-the-badge)
 ![Responsive](https://img.shields.io/badge/Responsive-Yes-brightgreen?style=for-the-badge)
 
 </div>
@@ -24,6 +24,8 @@
 - Rating/Review System នៅទំព័រដើម
 - Responsive ពេញលេញ គ្រប់ទំហំអេក្រង់ (Mobile / Tablet / Desktop)
 - Navbar មាន Hamburger Menu, Search, Categories Dropdown, Scroll-to-top
+- Routing ពេញលេញជាមួយ React Router (8 pages)
+- Deploy-ready សម្រាប់ Vercel
 
 ## 📁 Project Structure
 
@@ -48,10 +50,14 @@ Laptop-Hub-Frontend/
 │   │   ├── About.jsx             → អំពីហាង
 │   │   ├── Contact.jsx           → ទំនាក់ទំនង + ផែនទី
 │   │   └── NotFound.jsx          → 404
+│   ├── routes/
+│   │   └── AppRoutes.jsx         → កំណត់ Route ទាំងអស់
 │   ├── styles/                   → style.css
-│   └── routes/                   → 🚧 កំពុងសាងសង់
+│   ├── App.jsx                   → Root component (Providers + Routes)
+│   └── main.jsx                  → Entry point
 ├── index.html
 ├── package.json
+├── vercel.json                   → Vercel deployment config
 ├── vite.config.js
 └── README.md
 ```
@@ -63,7 +69,7 @@ Laptop-Hub-Frontend/
 1. Clone Repository នេះ:
 ```bash
 git clone <repo-url>
-cd Laptop-Hub-Frontend
+cd name-project
 ```
 2. ដំឡើង dependencies:
 ```bash
@@ -72,4 +78,8 @@ npm install
 3. Run development server:
 ```bash
 npm run dev
+```
+4. Build សម្រាប់ Production:
+```bash
+npm run build
 ```
