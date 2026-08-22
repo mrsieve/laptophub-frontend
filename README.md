@@ -14,11 +14,16 @@
 
 ## ✨ Features
 
-- ម៉ឺនុយផលិតផលចែកតាមប្រភេទ **MacOS / Windows / Gaming / Ultrabook / Business / Student**
-- កន្ត្រកទំនិញ (Cart) និង Wishlist រក្សាទុកនៅលើ localStorage
-- Toast notification សម្រាប់ជូនដំណឹងរាល់សកម្មភាព (Add to cart, Wishlist...)
-- Layout រួម (Navbar, Footer, Cart/Wishlist Drawer) ប្រើឡើងវិញគ្រប់ទំព័រ
+- ម៉ឺនុយផលិតផលចែកតាមប្រភេទ **MacOS / Windows / Gaming / Ultrabook / Business / Student** 
+- ម៉ឺនុយផលិតផលអាច Filter និង Sort តាមតម្លៃបាន
+- ទំព័រលម្អិតផលិតផល (Product Detail) បង្ហាញ Specs ពេញលេញ
+- កន្ត្រកទំនិញ (Cart) សម្រាប់ Add, កែចំនួន, លុប
+- Checkout Form មាន Validation ពេញលេញ (COD, Card, ABA PayWay)
+- Wishlist (បេះដូង) សម្រាប់រក្សាទុកផលិតផលចូលចិត្ត និង Add to Cart ពី Wishlist បានផ្ទាល់
+- Form ទំនាក់ទំនង (Contact) មាន Validation
+- Rating/Review System នៅទំព័រដើម
 - Responsive ពេញលេញ គ្រប់ទំហំអេក្រង់ (Mobile / Tablet / Desktop)
+- Navbar មាន Hamburger Menu, Search, Categories Dropdown, Scroll-to-top
 
 ## 📁 Project Structure
 
@@ -26,17 +31,25 @@
 Laptop-Hub-Frontend/
 ├── public/
 │   ├── favicon.svg
-│   └── images/            → រូបភាពម៉ាកយីហោ និងផលិតផល
+│   └── images/                   → រូបភាពម៉ាកយីហោ និងផលិតផល
 ├── src/
-│   ├── api/               → cartApi.js, wishlistApi.js (localStorage persistence)
-│   ├── assets/            → រូបភាព, icons ខាងក្នុង
-│   ├── components/        → Navbar, Footer, Layout, ProductCard, Drawers...
-│   ├── context/           → CartContext, WishlistContext, ToastContext
-│   ├── data/              → products.js (static product catalog)
-│   ├── hooks/             → useCart.js
-│   ├── styles/            → style.css
-│   ├── pages/             → 🚧 កំពុងសាងសង់
-│   └── routes/            → 🚧 កំពុងសាងសង់
+│   ├── api/                      → cartApi.js, wishlistApi.js (localStorage persistence)
+│   ├── assets/                   → រូបភាព, icons ខាងក្នុង
+│   ├── components/               → Navbar, Footer, Layout, ProductCard, Drawers...
+│   ├── context/                  → CartContext, WishlistContext, ToastContext
+│   ├── data/                     → products.js (static product catalog)
+│   ├── hooks/                    → useCart.js
+│   ├── pages/
+│   │   ├── Home.jsx              → ទំព័រដើម (Hero, Categories, Popular, Reviews)
+│   │   ├── Shop.jsx              → ម៉ឺនុយពេញលេញ + Filter/Sort
+│   │   ├── ProductDetail.jsx     → ព័ត៌មានលម្អិតផលិតផល
+│   │   ├── Cart.jsx              → កន្ត្រកទំនិញ
+│   │   ├── Checkout.jsx          → Form បញ្ជាទិញ
+│   │   ├── About.jsx             → អំពីហាង
+│   │   ├── Contact.jsx           → ទំនាក់ទំនង + ផែនទី
+│   │   └── NotFound.jsx          → 404
+│   ├── styles/                   → style.css
+│   └── routes/                   → 🚧 កំពុងសាងសង់
 ├── index.html
 ├── package.json
 ├── vite.config.js
