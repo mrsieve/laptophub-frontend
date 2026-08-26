@@ -83,3 +83,7 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## 👤 Author
+
+Developed by **Mr. Siev E**
