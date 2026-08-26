@@ -87,3 +87,7 @@ npm run build
 ## 👤 Author
 
 Developed by **Mr. Siev E**
+
+## 📄 License
+
+MIT : see [LICENSE](LICENSE).
