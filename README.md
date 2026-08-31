@@ -30,7 +30,7 @@
 ## 📁 Project Structure
 
 ```
-Laptop-Hub-Frontend/
+LaptopHub-Frontend/
 ├── public/
 │   ├── favicon.svg
 │   └── images/                   → រូបភាពម៉ាកយីហោ និងផលិតផល
