@@ -486,6 +486,7 @@ section { padding: 88px 0; }
   transition: border-color 0.2s;
 }
 .qty-btn:hover { border-color: var(--primary); color: var(--primary); }
+.qty-btn:disabled { opacity: 0.4; cursor: not-allowed; border-color: var(--line); color: inherit; }
 .qty-value { min-width: 18px; text-align: center; font-weight: 600; }
 
 .remove-link {
@@ -1642,4 +1643,3 @@ section { padding: 88px 0; }
   .admin-navbar-actions { width: 100%; flex-wrap: wrap; gap: 10px; }
   .admin-navbar-actions .navbar-user-info { display: none; }
 }
-
