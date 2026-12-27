@@ -8,11 +8,11 @@
 
 **ភាសាសរសេរកូដ និង ឧបករណ៍**
 
-![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat&logo=vite&logoColor=white)
-![React Router](https://img.shields.io/badge/React%20Router-6-CA4245?style=flat&logo=reactrouter&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black)
+![React Router](https://img.shields.io/badge/React%20Router-6-CA4245?style=flat&logo=reactrouter&logoColor=white)
 ![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=flat&logo=visualstudiocode&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
@@ -24,9 +24,10 @@
 
 - **Product Catalog**: ម៉ឺនុយផលិតផលចែកតាមប្រភេទ **MacOS / Windows / Gaming / Ultrabook / Business / Student** អាច Filter និង Sort តាមតម្លៃបាន
 - **Product Detail**: ទំព័រលម្អិតផលិតផល បង្ហាញ Specs ពេញលេញ
-- **Shopping Cart**: Add, កែចំនួន, លុប ហើយរក្សាទុកក្នុង localStorage
+- **Shopping Cart**: Add, កែចំនួន, លុប ហើយរក្សាទុកក្នុង localStorage ដោយចំនួនមិនអាចលើស stock
+- **Search**: ស្វែងរកតាមឈ្មោះ ម៉ាក ឬប្រភេទ និងប្រើច្រើនពាក្យបាន (ឧ. `gaming laptop`)
 - **Wishlist**: ចុចបេះដូងរក្សាទុកផលិតផលចូលចិត្ត និង Add to Cart ពី Wishlist បានផ្ទាល់
-- **Checkout Form**: មាន Validation ពេញលេញ (COD, Card, ABA PayWay) ហើយការបញ្ជាទិញជាការក្លែងធ្វើ (demo)
+- **Checkout Form**: មាន Validation ពេញលេញ (COD, Card, ABA PayWay) រួមទាំងឆែកថ្ងៃផុតកំណត់របស់កាត ហើយការបញ្ជាទិញជាការក្លែងធ្វើ (demo)
 - **Contact Form**: មាន Validation ហើយការផ្ញើសារជាការក្លែងធ្វើ (demo)
 - **Rating & Review**: អតិថិជនអាចដាក់ផ្កាយ និងមតិនៅទំព័រដើម
 - **Toast Notification**: ជូនដំណឹងរាល់សកម្មភាព (Add to cart, Wishlist...)
@@ -55,7 +56,7 @@
 ## 📁 Project Structure
 
 ```
-Laptop-Hub-Frontend/
+LaptopHub-Frontend/
 ├── public/
 │   ├── favicon.svg
 │   └── images/
@@ -153,7 +154,7 @@ Laptop-Hub-Frontend/
 
 ## 📄 License
 
-**Non-Commercial License :** អ្នកអាចប្រើ ចម្លង កែប្រែ និងចែកចាយកូដនេះដោយសេរីសម្រាប់គោលបំណងមិនមែនពាណិជ្ជកម្ម (រៀនសូត្រ ស្រាវជ្រាវ ឬ project ផ្ទាល់ខ្លួន) ឲ្យតែរក្សាទុកសេចក្តីជូនដំណឹង Copyright។ ហាមលក់ ផ្តល់អាជ្ញាប័ណ្ណបន្ត ឬយកទៅប្រើរកប្រាក់ បើគ្មានការអនុញ្ញាតជាលាយលក្ខណ៍អក្សរ។ មើលព័ត៌មានលម្អិតក្នុងឯកសារ [LICENSE](LICENSE)។
+**Non-Commercial License :** អ្នកអាចប្រើ កែប្រែ និងចែកចាយកូដនេះដោយឥតគិតថ្លៃ សម្រាប់តែគោលបំណងមិនមែនពាណិជ្ជកម្ម ហើយត្រូវរក្សាសិទ្ធិម្ចាស់កូដដើម ដូចមានចែងក្នុងឯកសារកម្មសិទ្ធិ។
 
 ---
 
