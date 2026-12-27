@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import Layout from '../components/Layout';
 import ProductCard from '../components/ProductCard';
 import { getProducts } from '../data/products';
@@ -16,19 +16,23 @@ const FILTERS = [
 
 export default function Shop() {
   const [searchParams] = useSearchParams();
+  const { key: locationKey } = useLocation();
   const allProducts = getProducts();
 
   const initialCategory = searchParams.get('category') || 'all';
-  const searchTerm = searchParams.get('search') || '';
+  const searchTerm = searchParams.get('search')?.trim() || '';
 
   const [topFilter, setTopFilter] = useState(initialCategory);
   const [sidebarCategories, setSidebarCategories] = useState([]);
   const [priceFilter, setPriceFilter] = useState('any');
   const [sort, setSort] = useState('featured');
 
+  // Every new category link or search starts fresh, so old filters can't hide results
   useEffect(() => {
     setTopFilter(initialCategory);
-  }, [initialCategory]);
+    setSidebarCategories([]);
+    setPriceFilter('any');
+  }, [initialCategory, locationKey]);
 
   function toggleSidebarCategory(value) {
     setSidebarCategories((prev) =>
@@ -37,6 +41,7 @@ export default function Shop() {
   }
 
   const filtered = useMemo(() => {
+    const searchWords = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
     let list = allProducts.filter((p) => {
       const categories = p.categories || [];
       const matchesTop = topFilter === 'all' || categories.includes(topFilter);
@@ -46,11 +51,8 @@ export default function Shop() {
         priceFilter === 'under1299' ? p.price <= 1299 :
         priceFilter === 'over1699' ? p.price >= 1699 :
         true;
-      const matchesSearch = !searchTerm || (
-        p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        p.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        categories.some((c) => c.toLowerCase().includes(searchTerm.toLowerCase()))
-      );
+      const searchable = [p.name, p.brand, ...categories, 'laptops'].join(' ').toLowerCase();
+      const matchesSearch = searchWords.every((word) => searchable.includes(word));
       return matchesTop && matchesSidebar && matchesPrice && matchesSearch;
     });
 
