@@ -21,9 +21,16 @@ export default function Navbar({ minimal = false }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  function closeMenus() {
+    setCategoriesOpen(false);
+    setMobileOpen(false);
+  }
+
   function handleSearch(e) {
     e.preventDefault();
-    navigate(`/shop?search=${encodeURIComponent(searchTerm)}`);
+    const term = searchTerm.trim();
+    navigate(term ? `/shop?search=${encodeURIComponent(term)}` : '/shop');
+    setMobileOpen(false);
   }
 
   return (
@@ -63,12 +70,12 @@ export default function Navbar({ minimal = false }) {
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div className="nav-dropdown-menu">
-                  <Link to="/shop?category=macos" onClick={() => setCategoriesOpen(false)}>MacOS</Link>
-                  <Link to="/shop?category=windows" onClick={() => setCategoriesOpen(false)}>Windows</Link>
-                  <Link to="/shop?category=student" onClick={() => setCategoriesOpen(false)}>Student</Link>
-                  <Link to="/shop?category=gaming" onClick={() => setCategoriesOpen(false)}>Gaming</Link>
-                  <Link to="/shop?category=ultrabook" onClick={() => setCategoriesOpen(false)}>Ultrabook</Link>
-                  <Link to="/shop?category=business" onClick={() => setCategoriesOpen(false)}>Business</Link>
+                  <Link to="/shop?category=macos" onClick={closeMenus}>MacOS</Link>
+                  <Link to="/shop?category=windows" onClick={closeMenus}>Windows</Link>
+                  <Link to="/shop?category=student" onClick={closeMenus}>Student</Link>
+                  <Link to="/shop?category=gaming" onClick={closeMenus}>Gaming</Link>
+                  <Link to="/shop?category=ultrabook" onClick={closeMenus}>Ultrabook</Link>
+                  <Link to="/shop?category=business" onClick={closeMenus}>Business</Link>
                 </div>
               </div>
               <NavLink to="/" end onClick={() => setMobileOpen(false)}>Home</NavLink>
