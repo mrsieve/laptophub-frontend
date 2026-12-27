@@ -19,7 +19,9 @@ export default function ProductDetail() {
   }, [id]);
 
   useEffect(() => {
-    if (product) document.title = `${product.name} - LaptopHub`;
+    if (!product) return;
+    document.title = `${product.name} - LaptopHub`;
+    return () => { document.title = 'LaptopHub'; };
   }, [product]);
 
   if (!product) {
@@ -84,8 +86,12 @@ export default function ProductDetail() {
                   style={{ flex: 1 }}
                   disabled={product.stock <= 0}
                   onClick={() => {
-                    addToCart(product, qty);
-                    showToast(`${product.name} (${qty}) added to your cart!`);
+                    const added = addToCart(product, qty);
+                    showToast(
+                      added === 0
+                        ? `Only ${product.stock} in stock, all are already in your cart.`
+                        : `${product.name} (${added}) added to your cart!`
+                    );
                   }}
                 >
                   {product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
