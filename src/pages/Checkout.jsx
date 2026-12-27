@@ -92,6 +92,12 @@ export default function Checkout() {
       setCardError('Please enter expiry as MM/YY.');
       return;
     }
+    const [month, year] = card.expiry.split('/').map(Number);
+    // A card stays valid until the end of its expiry month
+    if (month < 1 || month > 12 || new Date(2000 + year, month, 1) <= new Date()) {
+      setCardError('This card is expired or the expiry date is not valid.');
+      return;
+    }
     if (!/^\d{3,4}$/.test(card.cvv)) {
       setCardError('Please enter a valid CVV.');
       return;
@@ -212,7 +218,7 @@ export default function Checkout() {
                     <div className="delivery-contact-block">
                       <h4>Delivery Information</h4>
                       <div className="delivery-contact-row"><span>Courier</span><span>LaptopHub Express</span></div>
-                      <div className="delivery-contact-row"><span>Phone</span><span>+885 123 456 789</span></div>
+                      <div className="delivery-contact-row"><span>Phone</span><span>+855 123 456 789</span></div>
                       <div className="delivery-contact-row"><span>Telegram</span><span>@laptophub_delivery</span></div>
                       <div className="delivery-contact-row"><span>Email</span><span>delivery@laptophub.com</span></div>
                     </div>
