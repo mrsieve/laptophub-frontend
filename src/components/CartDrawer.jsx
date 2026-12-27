@@ -4,7 +4,7 @@ import { useCart } from '../context/CartContext';
 import { money } from '../utils/productHelpers';
 
 export default function CartDrawer() {
-  const { cart, subtotal, shipping, total, updateQty, removeItem, isDrawerOpen, closeDrawer } = useCart();
+  const { cart, subtotal, shipping, total, updateQty, removeItem, isAtStockLimit, isDrawerOpen, closeDrawer } = useCart();
 
   return (
     <>
@@ -36,7 +36,7 @@ export default function CartDrawer() {
                   <div className="qty-control">
                     <button className="qty-btn" aria-label="Decrease" onClick={() => updateQty(item.id, -1)}>−</button>
                     <span className="qty-value">{item.qty}</span>
-                    <button className="qty-btn" aria-label="Increase" onClick={() => updateQty(item.id, 1)}>+</button>
+                    <button className="qty-btn" aria-label="Increase" disabled={isAtStockLimit(item.id)} onClick={() => updateQty(item.id, 1)}>+</button>
                   </div>
                   <button className="remove-link" onClick={() => removeItem(item.id)}>Remove</button>
                 </div>
