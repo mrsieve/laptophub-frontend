@@ -1,11 +1,22 @@
 import React from 'react';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 import { money } from '../utils/productHelpers';
 
 export default function WishlistDrawer() {
   const { wishlist, removeItem, isDrawerOpen, closeDrawer } = useWishlist();
   const { addToCart } = useCart();
+  const { showToast } = useToast();
+
+  function handleAddToCart(item) {
+    if (addToCart(item, 1) === 0) {
+      showToast(`${item.name} has reached its stock limit in your cart.`);
+      return;
+    }
+    removeItem(item.id);
+    showToast(`${item.name} added to your cart!`);
+  }
 
   return (
     <>
@@ -35,10 +46,7 @@ export default function WishlistDrawer() {
                 </div>
                 <button
                   className="btn btn-primary btn-sm"
-                  onClick={() => {
-                    addToCart(item, 1);
-                    removeItem(item.id);
-                  }}
+                  onClick={() => handleAddToCart(item)}
                 >
                   Add to Cart
                 </button>
