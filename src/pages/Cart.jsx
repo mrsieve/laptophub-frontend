@@ -5,7 +5,7 @@ import { useCart } from '../hooks/useCart';
 import { money } from '../utils/formatCurrency';
 
 export default function Cart() {
-  const { cart, subtotal, shipping, total, updateQty, removeItem } = useCart();
+  const { cart, subtotal, shipping, total, updateQty, removeItem, isAtStockLimit } = useCart();
 
   return (
     <Layout>
@@ -35,7 +35,7 @@ export default function Cart() {
                     <div className="qty-control">
                       <button className="qty-btn" aria-label="Decrease" onClick={() => updateQty(item.id, -1)}>−</button>
                       <span className="qty-value">{item.qty}</span>
-                      <button className="qty-btn" aria-label="Increase" onClick={() => updateQty(item.id, 1)}>+</button>
+                      <button className="qty-btn" aria-label="Increase" disabled={isAtStockLimit(item.id)} onClick={() => updateQty(item.id, 1)}>+</button>
                     </div>
                     <button className="remove-link" onClick={() => removeItem(item.id)}>Remove</button>
                   </div>
