@@ -13,7 +13,10 @@ export default function ProductCard({ product }) {
   const [justAdded, setJustAdded] = React.useState(false);
 
   function handleAddToCart() {
-    addToCart(product, 1);
+    if (addToCart(product, 1) === 0) {
+      showToast(`Only ${product.stock} in stock, all are already in your cart.`);
+      return;
+    }
     showToast(`${product.name} added to your cart!`);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1000);
